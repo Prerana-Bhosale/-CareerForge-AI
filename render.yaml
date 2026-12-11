@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: careerforge-ai-demo
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/careerforge.db
+      - key: APP_ACCESS_USERNAME
+        value: demo
+      - key: APP_ACCESS_PASSWORD
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+    disk:
+      name: careerforge-data
+      mountPath: /var/data
+      sizeGB: 1
